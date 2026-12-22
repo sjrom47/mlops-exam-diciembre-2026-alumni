@@ -81,7 +81,7 @@
 * C. `docker compose ps` para comprobar rápidamente el estado de los servicios y verificar si el contenedor salió con un código de error.
 * D. `docker compose restart --trace` para reanudar el contenedor fallido imprimiendo automáticamente las últimas líneas de salida estándar.
 
-**Respuesta:** a
+**Respuesta:** a,c
 
 
 
@@ -91,7 +91,7 @@
 * C. El componente `ConfigMap` de Kubernetes es el encargado de convertir los JSON recibidos en tensores optimizados antes de pasarlos a la GPU.
 * D. El demonio `kube-proxy` analiza la distribución estadística de las predicciones para enrutar tráfico automáticamente hacia el mejor modelo.
 
-**Respuesta:** b
+**Respuesta:** a,b
 
 **11. Al monitorizar un modelo en producción con Prometheus y Grafana, ¿qué indicadores reflejan degradación de datos o del rendimiento estadístico del modelo?**
 * A. Un cambio sostenido en la distribución de las features de entrada respecto a la línea base de entrenamiento (Data Drift).
@@ -148,7 +148,7 @@
 * C. Ejecutar `kubectl delete deployment <nombre>` para forzar que Kubernetes libere los límites de memoria asignados a los otros nodos.
 * D. Ejecutar `kubectl top nodes` para verificar el consumo actual de recursos en el clúster y contrastarlo con lo solicitado por el Pod.
 
-**Respuesta:** 
+**Respuesta:** a,b
 
 **18. Dentro del marco de Threat Modeling STRIDE aplicado a un servicio de inferencia, ¿qué amenaza se produce si un atacante envía peticiones maliciosas masivas para saturar la GPU y dejar sin servicio a usuarios legítimos?**
 * A. *Repudiation* (Repudio), ya que el atacante puede negar haber enviado las peticiones si los logs no están firmados digitalmente.

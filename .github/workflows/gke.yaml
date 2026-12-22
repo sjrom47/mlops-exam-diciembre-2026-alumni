@@ -51,17 +51,17 @@ jobs:
           ignore-unfixed: true
           exit-code: '1'
           severity: 'HIGH'
-          # format: 'template'
-          # template: |
-          #   {{- range . -}}
-          #     {{- if .Vulnerabilities }}
-          #     === Target: {{ .Target }} ({{ .Type }}) ===
-          #     {{- range .Vulnerabilities }}
-          #       - [{{ .Severity }}] {{ .VulnerabilityID }} | Pkg: {{ .PkgName }} ({{ .InstalledVersion }} -> {{ .FixedVersion }})
-          #         Ruta: {{ .PkgPath }}
-          #     {{- end }}
-          #     {{- end }}
-          #   {{- end }}
+          format: 'template'
+          template: |
+            {{- range . -}}
+              {{- if .Vulnerabilities }}
+              === Target: {{ .Target }} ({{ .Type }}) ===
+              {{- range .Vulnerabilities }}
+                - [{{ .Severity }}] {{ .VulnerabilityID }} | Pkg: {{ .PkgName }} ({{ .InstalledVersion }} -> {{ .FixedVersion }})
+                  Ruta: {{ .PkgPath }}
+              {{- end }}
+              {{- end }}
+            {{- end }}
           
       - name: Push API Docker Image
         run: docker push ${{ env.IMAGE_API }}

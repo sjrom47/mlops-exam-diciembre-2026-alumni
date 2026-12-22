@@ -10,13 +10,14 @@ spec:
       args:
         - --model_id=mi-org/gemma-2b-finetuned
         - --backend=huggingface
-        - --dtype=float16
+        - --dtype=float16 # Este argumento se tiene que cambiar a float32 o bfloat16 porque si no la cpu no lo soporta
         - --max_model_len=8192
+      # No hay token de huggingface por lo que la autenticacion al repo privado de huggingface falla
       resources:
         limits:
           cpu: "4"
-          memory: "4Gi"
-          nvidia.com/gpu: "1"
+          memory: "4Gi" # La maquina tiene 16 GB de RAM pero estamos estableciiendo 4GB de limite
+          nvidia.com/gpu: "1" # Esto no deberia estar porque no tenemos gpus activadas
         requests:
           cpu: "2"
-          memory: "4Gi"
+          memory: "4Gi" # No creo que el modelo quepa en esta cantidad de memoria probablemente hay que aumentarla
