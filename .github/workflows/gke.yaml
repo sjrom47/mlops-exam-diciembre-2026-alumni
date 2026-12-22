@@ -25,7 +25,7 @@ jobs:
       - name: Get GKE credentials
         env:
           CLOUDSDK_CONTAINER_USE_APPLICATION_DEFAULT_CREDENTIALS: true
-        run: gcloud container clusters get-credentials ${{ vars.GKE_CLUSTER }} --zone ${{ vars.GKE_ZONE }} --project ${{ vars.GCP_PROJECT_ID }}}
+        run: gcloud container clusters get-credentials ${{ vars.GKE_CLUSTER }} --zone ${{ vars.GKE_ZONE }} --project ${{ vars.GCP_PROJECT_ID }}
 
       - name: Install dependencies
         run: |
