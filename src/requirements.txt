@@ -10,5 +10,5 @@ gunicorn==22.0.0
 setuptools
 prometheus_client
 # Trivy scan error
-wheel==0.46.2
-jaraco.context==6.1.0
+wheel>=0.46.2
+jaraco.context>=6.1.0
