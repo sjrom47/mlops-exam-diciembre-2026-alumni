@@ -50,7 +50,7 @@ jobs:
           image-ref: ${{ env.IMAGE_API }}
           ignore-unfixed: true
           exit-code: '1'
-          severity: [placeholder]
+          severity: HIGH
           format: 'template'
           template: |
             {{- range . -}}
@@ -82,7 +82,7 @@ jobs:
           image-ref: ${{ env.IMAGE_WEB }}
           ignore-unfixed: true
           exit-code: '1'
-          severity: [placeholder]
+          severity: HIGH
           format: 'template'
           template: |
             {{- range . -}}
@@ -100,9 +100,9 @@ jobs:
       
       - name: Deploy to GKE
         run: |
-          kubectl apply -f k8s/[placeholder]
-          kubectl apply -f k8s/[placeholder]
-          kubectl apply -f k8s/[placeholder]
-          kubectl apply -f k8s/[placeholder]
+          kubectl apply -f k8s/api-deployment.yaml
+          kubectl apply -f k8s/api-service.yaml
+          kubectl apply -f k8s/web-deployment.yaml
+          kubectl apply -f k8s/web-service.yaml
           kubectl rollout restart deployment/mlops-exam-api-deployment
           kubectl rollout restart deployment/mlops-exam-web-deployment
