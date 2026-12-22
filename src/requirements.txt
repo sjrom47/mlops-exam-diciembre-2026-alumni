@@ -7,8 +7,6 @@ Flask
 streamlit
 pyarrow==14.0.1
 gunicorn==22.0.0
-setuptools>=84.2.0
+# Error trivy, tiene que ser una version mas nueva
+setuptools>=84.2.0 
 prometheus_client
-# Trivy scan error
-# wheel>=0.46.2
-# jaraco.context>=6.1.0
